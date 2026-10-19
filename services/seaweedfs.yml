@@ -17,7 +17,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 512M
-          cpus: '1.0'
+          memory: 2G
+          cpus: '4.0'
     volumes:
       - ./volumes/vol-seaweedfs:/data
