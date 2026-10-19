@@ -15,10 +15,13 @@ services:
     working_dir: /home/dynamodblocal
     ports:
       - "${BIND_IP:-127.0.0.1}:18000:8000"
+    # The test suite's DynamoDB tests all share this instance: at 1G / 1 CPU writes took
+    # 0.7–5.2 s and a full run could not finish. memswap_limit = memory means no swap.
+    memswap_limit: 4g
     deploy:
       resources:
         limits:
-          memory: 1G        # JVM — 512M is too tight
-          cpus: '1.0'
+          memory: 4G        # JVM — 512M is too tight
+          cpus: '2.0'
     volumes:
       - ./volumes/vol-dynamodb-local/data:/home/dynamodblocal/data
